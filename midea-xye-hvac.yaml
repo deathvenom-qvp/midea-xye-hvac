@@ -211,6 +211,54 @@ sensor:
     filters:
       - delta: 0.5
   - platform: template
+    name: "Return-to-Coil ΔT"
+    # Return air (T1) minus indoor coil (T2A). Not supply air: T2A is the coil
+    # temperature and is clamped at 99 F, so this under-reads in heat mode.
+    icon: mdi:delta
+    unit_of_measurement: "°F"
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      const float t1 = id(hvac).temp_f(11);
+      const float t2a = id(hvac).temp_f(12);
+      if (isnan(t1) || isnan(t2a)) return NAN;
+      return t1 - t2a;
+    filters:
+      - delta: 0.5
+  - platform: template
+    name: "Mode Flags"
+    # Reply byte 20: bit 0 sleep, bit 1 aux heat
+    icon: mdi:flag
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: 'return id(hvac).has_reply() ? (float) id(hvac).reply_byte(20) : NAN;'
+  - platform: template
+    name: "Operation Flags"
+    # Reply byte 21: bit 2 set in cool / dry
+    icon: mdi:information
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: 'return id(hvac).has_reply() ? (float) id(hvac).reply_byte(21) : NAN;'
+  - platform: template
+    name: "Protection Flags"
+    # Reply bytes 24 + 25. 2 = anti-cold-air (normal heat standby)
+    icon: mdi:shield-alert
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: 'return id(hvac).has_reply() ? (float) (id(hvac).reply_byte(24) | (id(hvac).reply_byte(25) << 8)) : NAN;'
+  - platform: template
+    name: "Capabilities"
+    # Reply bytes 6 + 7 (fixed per unit)
+    icon: mdi:cog
+    entity_category: diagnostic
+    accuracy_decimals: 0
+    update_interval: 300s
+    lambda: 'return id(hvac).has_reply() ? (float) (id(hvac).reply_byte(6) | (id(hvac).reply_byte(7) << 8)) : NAN;'
+  - platform: template
     name: "XYE Replies"
     icon: mdi:counter
     entity_category: diagnostic

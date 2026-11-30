@@ -10,7 +10,7 @@ No cloud, no Wi-Fi dongle.
 ## What you get
 
 * **Climate entity**: off, heat, cool, heat/cool (auto), dry, fan only; fan auto / low / medium / high; setpoint in °F.
-* **Sensors**: return air (T1), indoor coil (T2A), outdoor coil (T3).
+* **Sensors**: return air (T1), indoor coil (T2A), outdoor coil (T3), return-to-coil ΔT (T1 − T2A), plus raw mode, operation, protection and capability flags (diagnostic).
 * **Status**: compressor running, sleep, self-clean running, protection, unit error,
   plain-text **Unit Status** (e.g. "Anti-cold-air (heat standby)").
 * **Follow-me**: type any HA temperature entity into **Follow Me Sensor** on the
