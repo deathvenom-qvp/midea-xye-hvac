@@ -122,7 +122,7 @@ Standing on the shoulders of:
   [Midea-branded ACs with ESPHome](https://community.home-assistant.io/t/midea-branded-ac-s-with-esphome-no-cloud/265236)
 * [ALLTERCO/shelly-script-examples](https://github.com/ALLTERCO/shelly-script-examples) (Midea XYE script): reply byte map
 * [fmck3516/midea-telemetry-esphome](https://github.com/fmck3516/midea-telemetry-esphome): outdoor-unit test-port telemetry
-* [fabianschwamborn/HVAC-shark](https://github.com/fabianschwamborn/HVAC-shark): Midea bus sniffing notes
+* fabianschwamborn/HVAC-shark (no longer online): Midea bus sniffing notes
 * ESPHome's [Midea climate component](https://esphome.io/components/climate/midea/) and the midea-msmart / midea-ac-py projects: Wi-Fi dongle protocol
 * ACiQ service manuals (CD-HH-MC ducted, multi-zone condenser, K-series): DIP switches, error codes, service modes
 
